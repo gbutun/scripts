@@ -4,7 +4,8 @@
 #
 # Purpose:
 #   Ensures an Azure service principal named "spn-automation" exists with the
-#   Contributor role scoped to the currently selected Azure subscription.
+#   Contributor and Storage Blob Data Contributor roles scoped to the currently
+#   selected Azure subscription.
 #   If it already exists, the script logs in with it when credentials are
 #   available. If it does not exist, the script creates it, writes the
 #   generated credentials to spn-credentials.json, exports them as Azure
@@ -15,7 +16,8 @@
 #   - jq must be installed and available as "jq".
 #   - You must already be logged in with "az login".
 #   - The active Azure account must have permission to create service
-#     principals and assign the Contributor role on the subscription.
+#     principals and assign the Contributor and Storage Blob Data Contributor
+#     roles on the subscription.
 #   - The active Azure subscription is taken from:
 #       az account show --query id -o tsv
 #
@@ -84,6 +86,11 @@ else
 fi
 
 export AZURE_SPN_NAME
+
+az role assignment create \
+  --assignee "$AZURE_CLIENT_ID" \
+  --role "Storage Blob Data Contributor" \
+  --scope /subscriptions/$SUBSCRIPTION_ID >/dev/null || true
 
 az login --service-principal \
   --username "$AZURE_CLIENT_ID" \

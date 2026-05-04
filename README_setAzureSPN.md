@@ -3,7 +3,7 @@
 ## Overview
 
 `setAzureSPN.sh` ensures that the Azure service principal `spn-automation`
-exists for the currently selected Azure subscription.
+exists for the currently selected Azure subscription with the required roles.
 
 If the service principal already exists, the script attempts to log in with
 matching credentials from the current environment or from `spn-credentials.json`.
@@ -17,8 +17,15 @@ with the service principal.
 - `jq` installed and available as `jq`.
 - You must already be logged in with `az login` before creating the SPN.
 - The active Azure account must have permission to create service principals.
-- The active Azure account must have permission to assign the Contributor role
-  on the selected subscription.
+- The active Azure account must have permission to assign the required roles on
+  the selected subscription.
+
+## Roles Assigned
+
+The script ensures the SPN has these roles at subscription scope:
+
+- `Contributor`
+- `Storage Blob Data Contributor`
 
 ## Usage
 
